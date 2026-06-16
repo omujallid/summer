@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>استطلاع مقررات صيف 2026 – قسم الإدارة العامة</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:  #1a6b3c;
+      --green2: #24a05a;
+      --gold:   #c9a84c;
+      --bg:     #f5f7f2;
+      --card:   #ffffff;
+      --text:   #1a1a1a;
+      --muted:  #6b7c6e;
+      --border: #d6e4da;
+      --error:  #c0392b;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--green) 0%, #0f4225 100%);
+      color: #fff;
+      padding: 36px 24px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 18px,
+        rgba(255,255,255,.03) 18px,
+        rgba(255,255,255,.03) 36px
+      );
+    }
+    .kau-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #1a1a1a;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.35;
+      position: relative;
+    }
+    header p {
+      margin-top: 8px;
+      font-size: .9rem;
+      opacity: .82;
+      position: relative;
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin: 28px auto 0;
+      max-width: 500px;
+      background: var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 9px;
+      transition: all .2s;
+    }
+    .tab-btn.active {
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* ── MAIN CONTAINER ── */
+    .container {
+      max-width: 680px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.07);
+      padding: 32px 28px;
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--green2);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    /* ── INPUTS ── */
+    label {
+      display: block;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color .2s;
+      direction: ltr;
+      text-align: right;
+    }
+    input[type="text"]:focus { border-color: var(--green2); }
+    input[type="text"].error { border-color: var(--error); }
+
+    /* ── RADIO GROUP ── */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .18s;
+      user-select: none;
+    }
+    .radio-option:hover { border-color: var(--green2); background: #f0faf4; }
+    .radio-option.selected { border-color: var(--green); background: #eaf5ef; }
+    .radio-option input { display: none; }
+    .radio-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color .18s;
+    }
+    .radio-option.selected .radio-dot {
+      border-color: var(--green);
+      background: var(--green);
+    }
+    .radio-option.selected .radio-dot::after {
+      content: '';
+      width: 6px; height: 6px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .radio-label { font-size: .95rem; font-weight: 600; }
+
+    /* ── CHECKBOXES ── */
+    .course-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .course-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .18s;
+      user-select: none;
+    }
+    .course-option:hover { border-color: var(--green2); background: #f0faf4; }
+    .course-option.selected { border-color: var(--green); background: #eaf5ef; }
+    .course-option.disabled { opacity: .45; cursor: not-allowed; }
+    .course-option input { display: none; }
+    .check-box {
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .18s;
+      font-size: .85rem;
+    }
+    .course-option.selected .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .course-info { flex: 1; }
+    .course-name { font-size: .97rem; font-weight: 700; }
+    .course-code { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── COUNTER BADGE ── */
+    .counter-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-right: 8px;
+    }
+    .counter-hint {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* ── SUBMIT BUTTON ── */
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { background: #145c32; }
+    .submit-btn:active { transform: scale(.98); }
+    .submit-btn:disabled { background: var(--muted); cursor: not-allowed; }
+
+    /* ── ERROR MSG ── */
+    .error-msg {
+      color: var(--error);
+      font-size: .82rem;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* ── SUCCESS ── */
+    .success-screen {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .success-icon {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+    }
+    .success-screen h2 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .success-screen p { color: var(--muted); font-size: .95rem; }
+
+    /* ── RESULTS ── */
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .total-badge {
+      background: var(--green);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+    .chart-row {
+      margin-bottom: 16px;
+    }
+    .chart-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .chart-course { font-size: .88rem; font-weight: 700; }
+    .chart-code { font-size: .78rem; color: var(--muted); }
+    .chart-count { font-size: .88rem; font-weight: 700; color: var(--green); }
+    .bar-track {
+      height: 10px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green2), var(--green));
+      border-radius: 10px;
+      transition: width .6s ease;
+    }
+
+    /* graduation breakdown */
+    .grad-breakdown {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .grad-chip {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+    }
+    .grad-chip .chip-count { font-size: 1.6rem; font-weight: 900; color: var(--green); }
+    .grad-chip .chip-label { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+    .divider { border: none; border-top: 1.5px solid var(--border); margin: 24px 0; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="kau-badge">جامعة الملك عبدالعزيز</div>
+  <h1>استطلاع مقررات الصيف 2026<br>قسم الإدارة العامة</h1>
+  <p>يُرجى تحديد المقررات التي ترغب في تسجيلها هذا الصيف</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('form')">📋 الاستطلاع</button>
+    <button class="tab-btn" onclick="showTab('results')">📊 النتائج</button>
+  </div>
+
+  <!-- ═══════════ FORM TAB ═══════════ -->
+  <div id="tab-form">
+
+    <!-- already voted -->
+    <div id="already-voted" class="card hidden">
+      <div class="success-screen">
+        <div class="success-icon">✅</div>
+        <h2>لقد سجّلت مشاركتك مسبقاً</h2>
+        <p>شكراً لك. يمكنك مشاهدة النتائج من خلال تبويب النتائج.</p>
+      </div>
+    </div>
+
+    <!-- form -->
+    <div id="form-card">
+      <!-- Q1: Student ID -->
+      <div class="card">
+        <div class="section-label">السؤال الأول</div>
+        <div class="section-title">الرقم الجامعي</div>
+        <label for="student-id">أدخل رقمك الجامعي</label>
+        <input type="text" id="student-id" placeholder="مثال: 1234567890" maxlength="12"/>
+        <div class="error-msg" id="id-error">يُرجى إدخال الرقم الجامعي</div>
+      </div>
+
+      <!-- Q2: Graduation -->
+      <div class="card">
+        <div class="section-label">السؤال الثاني</div>
+        <div class="section-title">موعد تخرجك المتوقع</div>
+        <div class="radio-group" id="grad-group">
+          <div class="radio-option" onclick="selectGrad(this, 'summer')">
+            <input type="radio" name="grad" value="summer"/>
+            <div class="radio-dot"></div>
+            <span class="radio-label">هذا الصيف (صيف 2026)</span>
+          </div>
+          <div class="radio-option" onclick="selectGrad(this, 'fall')">
+            <input type="radio" name="grad" value="fall"/>
+            <div class="radio-dot"></div>
+            <span class="radio-label">الفصل القادم (خريف 2026)</span>
+          </div>
+          <div class="radio-option" onclick="selectGrad(this, 'later')">
+            <input type="radio" name="grad" value="later"/>
+            <div class="radio-dot"></div>
+            <span class="radio-label">لاحقاً</span>
+          </div>
+        </div>
+        <div class="error-msg" id="grad-error">يُرجى اختيار موعد التخرج</div>
+      </div>
+
+      <!-- Q3: Courses -->
+      <div class="card">
+        <div class="section-label">السؤال الثالث</div>
+        <div class="section-title">المقررات المرغوبة</div>
+        <p class="counter-hint">
+          <span class="counter-badge" id="sel-count">0</span>
+          يمكنك اختيار ما يصل إلى 3 مقررات
+        </p>
+        <div class="course-grid" id="course-grid">
+          <!-- courses inserted by JS -->
+        </div>
+        <div class="error-msg" id="course-error">يُرجى اختيار مقرر واحد على الأقل</div>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="submitForm()">إرسال الاستطلاع ✓</button>
+    </div>
+
+    <!-- success -->
+    <div id="success-card" class="card hidden">
+      <div class="success-screen">
+        <div class="success-icon">🎓</div>
+        <h2>تم إرسال استطلاعك بنجاح!</h2>
+        <p>شكراً لمشاركتك. يمكنك مشاهدة نتائج الاستطلاع الآن.</p>
+        <br/>
+        <button class="submit-btn" style="max-width:220px;margin:0 auto;" onclick="showTab('results')">عرض النتائج 📊</button>
+      </div>
+    </div>
+
+  </div><!-- /tab-form -->
+
+  <!-- ═══════════ RESULTS TAB ═══════════ -->
+  <div id="tab-results" class="hidden">
+
+    <div class="card">
+      <div class="results-header">
+        <div>
+          <div class="section-label">نتائج الاستطلاع</div>
+          <div class="section-title">المقررات الأكثر طلباً</div>
+        </div>
+        <div class="total-badge" id="total-badge">0 طالب</div>
+      </div>
+      <div id="chart-container">
+        <!-- bars inserted by JS -->
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">التوزيع حسب موعد التخرج</div>
+      <div class="section-title">من يحتاج هذه المقررات؟</div>
+      <div class="grad-breakdown">
+        <div class="grad-chip">
+          <div class="chip-count" id="g-summer">0</div>
+          <div class="chip-label">تخرج هذا الصيف</div>
+        </div>
+        <div class="grad-chip">
+          <div class="chip-count" id="g-fall">0</div>
+          <div class="chip-label">تخرج الخريف القادم</div>
+        </div>
+        <div class="grad-chip">
+          <div class="chip-count" id="g-later">0</div>
+          <div class="chip-label">لاحقاً</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-results -->
+</div>
+
+<script>
+  // ── DATA ──────────────────────────────────────────────
+  const COURSES = [
+    { code: 'PAD 401', name: 'قراءات إدارية بالإنجليزية' },
+    { code: 'PAD 421', name: 'ادارة ج. في الاجهزة الحكومية' },
+    { code: 'PAD 427', name: 'الاستشارات الاداريه' },
+    { code: 'PAD 428', name: 'الاتصال في المنظمات العامة' },
+    { code: 'PAD 431', name: 'اداره التنميه' },
+    { code: 'PAD 432', name: 'اداره المشروعات العامه' },
+    { code: 'PAD 436', name: 'تقييم البرامج الحكومية' },
+    { code: 'PAD 442', name: 'دارة الموارد الطبیعیة' },
+    { code: 'PAD 462', name: 'القياده الفعاله' },
+    { code: 'PAD 496', name: 'بحث وتدريب - مسار عام' },
+  ];
+
+  // ── STATE (localStorage) ──────────────────────────────
+  function getData() {
+    try { return JSON.parse(localStorage.getItem('pad_poll_data') || 'null'); } catch { return null; }
+  }
+  function saveData(d) { localStorage.setItem('pad_poll_data', JSON.stringify(d)); }
+  function getVoted() { return localStorage.getItem('pad_poll_voted') === '1'; }
+  function setVoted() { localStorage.setItem('pad_poll_voted', '1'); }
+
+  function initData() {
+    if (!getData()) {
+      const d = { votes: [], gradCounts: { summer: 0, fall: 0, later: 0 } };
+      saveData(d);
+    }
+  }
+
+  // ── BUILD COURSE LIST ─────────────────────────────────
+  let selected = [];
+
+  function buildCourses() {
+    const grid = document.getElementById('course-grid');
+    grid.innerHTML = '';
+    COURSES.forEach((c, i) => {
+      const div = document.createElement('div');
+      div.className = 'course-option';
+      div.id = 'co-' + i;
+      div.onclick = () => toggleCourse(i, div);
+      div.innerHTML = `
+        <div class="check-box">✓</div>
+        <div class="course-info">
+          <div class="course-name">${c.name}</div>
+          <div class="course-code">${c.code}</div>
+        </div>`;
+      grid.appendChild(div);
+    });
+  }
+
+  function toggleCourse(i, el) {
+    if (el.classList.contains('disabled')) return;
+    if (el.classList.contains('selected')) {
+      el.classList.remove('selected');
+      selected = selected.filter(x => x !== i);
+    } else {
+      if (selected.length >= 3) return;
+      el.classList.add('selected');
+      selected.push(i);
+    }
+    document.getElementById('sel-count').textContent = selected.length;
+    // grey out rest if 3 selected
+    COURSES.forEach((_, j) => {
+      const opt = document.getElementById('co-' + j);
+      if (!opt.classList.contains('selected') && selected.length >= 3)
+        opt.classList.add('disabled');
+      else
+        opt.classList.remove('disabled');
+    });
+  }
+
+  // ── GRADUATION SELECTION ──────────────────────────────
+  let gradValue = null;
+  function selectGrad(el, val) {
+    document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    gradValue = val;
+  }
+
+  // ── TABS ──────────────────────────────────────────────
+  function showTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (tab === 'form' && i === 0) || (tab === 'results' && i === 1));
+    });
+    document.getElementById('tab-form').classList.toggle('hidden', tab !== 'form');
+    document.getElementById('tab-results').classList.toggle('hidden', tab !== 'results');
+    if (tab === 'results') renderResults();
+  }
+
+  // ── SUBMIT ────────────────────────────────────────────
+  function submitForm() {
+    let ok = true;
+    const sid = document.getElementById('student-id').value.trim();
+    if (!sid) {
+      document.getElementById('id-error').classList.add('show');
+      document.getElementById('student-id').classList.add('error');
+      ok = false;
+    } else {
+      document.getElementById('id-error').classList.remove('show');
+      document.getElementById('student-id').classList.remove('error');
+    }
+    if (!gradValue) {
+      document.getElementById('grad-error').classList.add('show');
+      ok = false;
+    } else {
+      document.getElementById('grad-error').classList.remove('show');
+    }
+    if (selected.length === 0) {
+      document.getElementById('course-error').classList.add('show');
+      ok = false;
+    } else {
+      document.getElementById('course-error').classList.remove('show');
+    }
+    if (!ok) return;
+
+    const d = getData();
+    selected.forEach(i => {
+      const existing = d.votes.find(v => v.code === COURSES[i].code);
+      if (existing) existing.count++;
+      else d.votes.push({ code: COURSES[i].code, name: COURSES[i].name, count: 1 });
+    });
+    d.gradCounts[gradValue]++;
+    saveData(d);
+    setVoted();
+
+    document.getElementById('form-card').classList.add('hidden');
+    document.getElementById('success-card').classList.remove('hidden');
+  }
+
+  // ── RESULTS ───────────────────────────────────────────
+  function renderResults() {
+    const d = getData();
+    const totalStudents = d.gradCounts.summer + d.gradCounts.fall + d.gradCounts.later;
+    document.getElementById('total-badge').textContent = totalStudents + ' طالب';
+    document.getElementById('g-summer').textContent = d.gradCounts.summer;
+    document.getElementById('g-fall').textContent = d.gradCounts.fall;
+    document.getElementById('g-later').textContent = d.gradCounts.later;
+
+    // build full list (all courses, even 0)
+    const allVotes = COURSES.map(c => {
+      const found = d.votes.find(v => v.code === c.code);
+      return { code: c.code, name: c.name, count: found ? found.count : 0 };
+    }).sort((a, b) => b.count - a.count);
+
+    const maxCount = Math.max(1, ...allVotes.map(v => v.count));
+    const container = document.getElementById('chart-container');
+    container.innerHTML = '';
+    allVotes.forEach(v => {
+      const pct = Math.round((v.count / maxCount) * 100);
+      const row = document.createElement('div');
+      row.className = 'chart-row';
+      row.innerHTML = `
+        <div class="chart-label">
+          <div>
+            <span class="chart-course">${v.name}</span><br/>
+            <span class="chart-code">${v.code}</span>
+          </div>
+          <div class="chart-count">${v.count}</div>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:0%" data-pct="${pct}"></div>
+        </div>`;
+      container.appendChild(row);
+    });
+    // animate bars
+    setTimeout(() => {
+      document.querySelectorAll('.bar-fill').forEach(b => {
+        b.style.width = b.dataset.pct + '%';
+      });
+    }, 80);
+  }
+
+  // ── INIT ──────────────────────────────────────────────
+  initData();
+  buildCourses();
+  if (getVoted()) {
+    document.getElementById('form-card').classList.add('hidden');
+    document.getElementById('already-voted').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
